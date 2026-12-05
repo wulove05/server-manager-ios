@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 from pathlib import Path
 root=(Path(__file__).resolve().parents[1]/'App/Web/index.html').as_uri()
 with sync_playwright() as pw:
@@ -16,7 +16,7 @@ with sync_playwright() as pw:
  page.goto(root);page.get_by_text('添加第一台服务器').wait_for()
  page.get_by_text('添加第一台服务器').click();page.locator('#name').fill('香港生产机');page.locator('#addr').fill('hk.example.net');page.locator('#user').fill('deploy');page.locator('#group').fill('生产');page.locator('#secret').fill('test-only');page.locator('#hostForm button.primary').click()
  page.get_by_role('button',name='添加服务器',exact=True).click();page.locator('#name').fill('开发环境');page.locator('#addr').fill('dev.example.net');page.locator('#user').fill('ops');page.locator('#group').fill('测试');page.locator('#secret').fill('test-only');page.locator('#hostForm button.primary').click()
- page.locator('.hostmain').first.click();page.get_by_text('指纹一致，继续连接').wait_for();page.get_by_text('指纹一致，继续连接').click();page.wait_for_function("document.querySelector('#switch').textContent.includes('已连接')")
+ page.locator('.hostmain').first.click();page.get_by_text('指纹一致，继续连接').wait_for();page.get_by_text('指纹一致，继续连接').click();expect(page.locator("#switch")).to_contain_text("已连接")
  page.locator('#keys').get_by_text('Ctrl+C').click()
  page.evaluate("""()=>receive('output',active,{bytes:btoa('Linux test terminal\\r\\n$ ')})""")
  page.get_by_label('排障助手',exact=True).click();page.locator('#question').fill('磁盘还剩多少？');assert page.locator('#check').input_value()=='0';page.get_by_text('检查并预览').click();assert '50%' in page.locator('#prompt').input_value()
