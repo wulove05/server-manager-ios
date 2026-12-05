@@ -1,0 +1,213 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 56;
+	"objects" = {
+		"A709DCD2557D7C42A93B48C8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/ServerManager.swift";
+			"sourceTree" = "<group>";
+		};
+		"21CB1DC228EAA8E08CA4D753" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A709DCD2557D7C42A93B48C8";
+		};
+		"28B10701438E9AB148132818" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"path" = "App/Runtime.swift";
+			"sourceTree" = "<group>";
+		};
+		"B6D43D06F086D65CF6B99C55" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "28B10701438E9AB148132818";
+		};
+		"E839EA42A525AA02DD6EB5C4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.c";
+			"path" = "Core/Transport.c";
+			"sourceTree" = "<group>";
+		};
+		"A43B9BCAB401B4605C1990D8" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E839EA42A525AA02DD6EB5C4";
+		};
+		"647161C2E481F722A6F1C13A" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.c.h";
+			"path" = "Core/Transport.h";
+			"sourceTree" = "<group>";
+		};
+		"61AC6CEE35F04BBB5D641F54" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"path" = "App/Web";
+			"sourceTree" = "<group>";
+		};
+		"B880B0081816559E811E347D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "61AC6CEE35F04BBB5D641F54";
+		};
+		"E0C46FC9C6960273B8657C66" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"path" = "App/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"BC3C48D176B62E961F1AD512" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E0C46FC9C6960273B8657C66";
+		};
+		"7D1043473D55BFA90E8530D3" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "ServerManager.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"FBDC4F23F93125BBEEAE800C" = {
+			"isa" = "PBXGroup";
+			"children" = ("7D1043473D55BFA90E8530D3", );
+			"name" = "Products";
+			"sourceTree" = "<group>";
+		};
+		"DC76E9F0C0006E8F919E0C51" = {
+			"isa" = "PBXGroup";
+			"children" = ("A709DCD2557D7C42A93B48C8", "28B10701438E9AB148132818", "E839EA42A525AA02DD6EB5C4", "647161C2E481F722A6F1C13A", "61AC6CEE35F04BBB5D641F54", "E0C46FC9C6960273B8657C66", "FBDC4F23F93125BBEEAE800C", );
+			"sourceTree" = "<group>";
+		};
+		"F27FEDE2220BCD326AEE3E86" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("21CB1DC228EAA8E08CA4D753", "B6D43D06F086D65CF6B99C55", "A43B9BCAB401B4605C1990D8", );
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"DEE1EBCD105D3D47ADF43ABA" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ("B880B0081816559E811E347D", "BC3C48D176B62E961F1AD512", );
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"CEF439E78636CDAB99CD2923" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = ();
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"0E8A3AD980EC179856012B7E" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "0E24304711A51EA264B6B5F4";
+			"buildPhases" = ("F27FEDE2220BCD326AEE3E86", "CEF439E78636CDAB99CD2923", "DEE1EBCD105D3D47ADF43ABA", );
+			"buildRules" = ();
+			"dependencies" = ();
+			"name" = "ServerManager";
+			"productName" = "ServerManager";
+			"productReference" = "7D1043473D55BFA90E8530D3";
+			"productType" = "com.apple.product-type.application";
+		};
+		"89E1FD6268CC0F221A2BE178" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+			};
+			"name" = "Debug";
+		};
+		"E6DE6C99132752C914FEF632" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"SDKROOT" = "iphoneos";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "16.0";
+				"CLANG_ENABLE_MODULES" = "YES";
+				"SWIFT_VERSION" = "5.0";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+			};
+			"name" = "Release";
+		};
+		"B0F344BED81250469ECBD560" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("89E1FD6268CC0F221A2BE178", "E6DE6C99132752C914FEF632", );
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"7082CC0B6FC1282FCEABD07A" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.shouji.servermanager";
+				"PRODUCT_NAME" = "ServerManager";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "服务器管理";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_NSLocalNetworkUsageDescription" = "通过 SSH 连接您指定的局域网服务器。";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "Core/Transport.h";
+				"HEADER_SEARCH_PATHS" = "\"$(SRCROOT)/Build/Dependencies/iphoneos/include\"";
+				"LIBRARY_SEARCH_PATHS" = "\"$(SRCROOT)/Build/Dependencies/iphoneos/lib\"";
+				"OTHER_LDFLAGS" = ("$(inherited)", "-lssh2", "-lcrypto", "-framework", "Security", "-framework", "WebKit", );
+				"CODE_SIGN_STYLE" = "Automatic";
+			};
+			"name" = "Debug";
+		};
+		"639A7CA24D39909E713B47F7" = {
+			"isa" = "XCBuildConfiguration";
+			"buildSettings" = {
+				"PRODUCT_BUNDLE_IDENTIFIER" = "app.shouji.servermanager";
+				"PRODUCT_NAME" = "ServerManager";
+				"TARGETED_DEVICE_FAMILY" = "1";
+				"SUPPORTED_PLATFORMS" = "iphoneos";
+				"SUPPORTS_MACCATALYST" = "NO";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"INFOPLIST_KEY_CFBundleDisplayName" = "服务器管理";
+				"INFOPLIST_KEY_UILaunchScreen_Generation" = "YES";
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation" = "YES";
+				"INFOPLIST_KEY_NSLocalNetworkUsageDescription" = "通过 SSH 连接您指定的局域网服务器。";
+				"MARKETING_VERSION" = "1.0";
+				"CURRENT_PROJECT_VERSION" = "1";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"SWIFT_OBJC_BRIDGING_HEADER" = "Core/Transport.h";
+				"HEADER_SEARCH_PATHS" = "\"$(SRCROOT)/Build/Dependencies/iphoneos/include\"";
+				"LIBRARY_SEARCH_PATHS" = "\"$(SRCROOT)/Build/Dependencies/iphoneos/lib\"";
+				"OTHER_LDFLAGS" = ("$(inherited)", "-lssh2", "-lcrypto", "-framework", "Security", "-framework", "WebKit", );
+				"CODE_SIGN_STYLE" = "Automatic";
+			};
+			"name" = "Release";
+		};
+		"0E24304711A51EA264B6B5F4" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = ("7082CC0B6FC1282FCEABD07A", "639A7CA24D39909E713B47F7", );
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"LastUpgradeCheck" = "1600";
+			};
+			"buildConfigurationList" = "B0F344BED81250469ECBD560";
+			"compatibilityVersion" = "Xcode 14.0";
+			"developmentRegion" = "zh-Hans";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = ("zh-Hans", "en", "Base", );
+			"mainGroup" = "DC76E9F0C0006E8F919E0C51";
+			"productRefGroup" = "FBDC4F23F93125BBEEAE800C";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = ("0E8A3AD980EC179856012B7E", );
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}

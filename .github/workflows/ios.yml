@@ -1,0 +1,45 @@
+name: Build unsigned iPhone app
+on:
+  push:
+    branches: ["main", "master", "server-manager-ios"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test transport against a local OpenSSH server
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libssh2-1-dev openssh-server
+          bash Tests/openssh.sh
+      - name: Test mobile interface
+        run: |
+          python3 -m venv "$RUNNER_TEMP/ui"
+          "$RUNNER_TEMP/ui/bin/pip" install playwright==1.56.0
+          "$RUNNER_TEMP/ui/bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/ui/bin/python" Tests/mobile.py
+  build:
+    needs: test
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source syntax
+        run: |
+          node --check App/Web/ui.js
+          node --check App/Web/console.js
+          swiftc -frontend -parse App/ServerManager.swift App/Runtime.swift
+      - name: Build and verify iPhone IPA
+        run: bash Scripts/build-unsigned.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ServerManager-unsigned
+          path: |
+            Build/ServerManager-unsigned.ipa
+            Build/SHA256.txt
+          if-no-files-found: error
+
