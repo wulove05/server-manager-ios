@@ -20,7 +20,7 @@ product="$stage/Payload/ServerManager.app"
 if codesign -dv "$product" >/dev/null 2>&1; then codesign --remove-signature "$product"; fi
 test -x "$product/ServerManager"
 test -f "$product/Web/index.html"
-lipo -verify_arch arm64 "$product/ServerManager"
+lipo "$product/ServerManager" -verify_arch arm64
 xcrun vtool -show-build "$product/ServerManager" | grep -Eq 'platform +IOS$'
 if codesign -dv "$product" >/dev/null 2>&1; then echo '检测到残留签名' >&2; exit 1; fi
 /usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$product/Info.plist" | grep -Fx '服务器管理'

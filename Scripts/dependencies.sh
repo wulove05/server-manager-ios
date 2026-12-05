@@ -41,6 +41,6 @@ cmake -S "libssh2-$ssh_version" -B sshbuild \
   -DOPENSSL_CRYPTO_LIBRARY="$prefix/lib/libcrypto.a" -DOPENSSL_SSL_LIBRARY="$prefix/lib/libssl.a"
 cmake --build sshbuild --parallel
 cmake --install sshbuild
-lipo -verify_arch arm64 "$prefix/lib/libssh2.a"
-lipo -verify_arch arm64 "$prefix/lib/libcrypto.a"
+lipo "$prefix/lib/libssh2.a" -verify_arch arm64
+lipo "$prefix/lib/libcrypto.a" -verify_arch arm64
 touch "$stamp"
